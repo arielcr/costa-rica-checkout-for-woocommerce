@@ -207,3 +207,19 @@ Keyboard: canton and district (selectWoo) chosen without the mouse, focus return
 - **Nonces:** every state-changing handler was reviewed. "Update now", confirm and reject check a nonce and a capability; receipt upload checks a per-order nonce and the owner or order key; receipt download checks a nonce and the viewer. The two My Account address handlers relied on WooCommerce's nonce check; they now verify it and the user themselves (integration test: no nonce, invalid nonce, another user).
 - **Translations without `load_plugin_textdomain()`:** es_CR strings load on WordPress 7.1.4 from `languages/` (ADR-0051); the es_CR e2e specs pass.
 
+
+## WordPress 7.2 compatibility (2026-12-23)
+
+Environment: WordPress 7.2, WooCommerce 11.4.1 and Plugin Check 2.2.0 (the latest stable releases on this date), es_CR. Minimum versions unchanged: WordPress 6.7, WooCommerce 10.0.0.
+
+| Check | Result |
+|---|---|
+| SPEC §8 matrix (PHP 8.1 and 8.3 × CRC and USD × HPOS, posts and sync) | 60/60 |
+| ID, Locations, accessibility and opt-in e2e | 12/12 |
+| Unit tests | 147 tests |
+| Integration tests (HPOS, posts and sync) | 109 tests on each order storage |
+| PHPCS, PHPStan (WooCommerce stubs 11.3.1) | 0 errors |
+| Plugin Check on the built package | 0 errors, 0 warnings |
+| `debug.log` (`WP_DEBUG` on) after the seed and the e2e specs | empty |
+
+Two problems came from the development environment, not from the plugin (ADR-0054). wp-env failed to start on PHP 8.3 because WP-CLI ran out of its 128 MB; a dev mu-plugin now raises WP-CLI to 256 MB. wp-admin also stopped on "Database update required" after the core version change; `bin/seed.sh` now upgrades the database.
