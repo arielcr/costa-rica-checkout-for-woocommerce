@@ -49,6 +49,7 @@
 /.phpcs-cache
 /.phpstan-cache
 /tests
+/test-results
 
 # Project documentation (not needed at runtime)
 /docs

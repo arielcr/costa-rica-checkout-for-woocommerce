@@ -29,6 +29,11 @@ esac
 # wp-env mounts the plugin through a mapping (.wp-env.json), which does not activate it.
 wp plugin activate costa-rica-checkout-for-woocommerce --quiet
 
+# After a WordPress or WooCommerce version bump in .wp-env.json, wp-env does not upgrade the
+# database, and wp-admin stops on "Database update required".
+wp core update-db --quiet
+wp wc update --quiet
+
 echo "== Store (${SCENARIO})"
 wp option update blogname "Tienda Demo Costa Rica" --quiet
 wp option update woocommerce_coming_soon no --quiet

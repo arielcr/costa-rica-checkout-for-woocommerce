@@ -49,7 +49,8 @@ Short ADRs for design decisions not covered by `docs/SPEC.md`. Format: context, 
 ## ADR-0008: Pinned versions in `.wp-env.json`
 
 - **Context:** `downloads.wordpress.org/plugin/woocommerce.zip` served **11.3.0-beta.1** on 2026-10-31, not the stable release. `woocommerce.latest-stable.zip` would install into a `woocommerce.latest-stable` folder, which breaks `Requires Plugins: woocommerce`.
-- **Decision:** pin WordPress 7.1.4, WooCommerce 11.2.1 and Plugin Check 2.1.0. Bump them manually together with `WC tested up to`.
+- **Decision:** pin exact versions of WordPress, WooCommerce and Plugin Check (first 7.1.4, 11.2.1 and 2.1.0; since 2026-12-23, 7.2, 11.4.1 and 2.2.0). Bump them manually together with `Tested up to` and `WC tested up to`.
+- **Consequence:** Plugin Check fails with `outdated_tested_upto_header` as soon as a new WordPress major is released, until `Tested up to` is bumped. That failure is the signal to run this bump.
 
 ## ADR-0009: Plugin Check runs against the built package
 
@@ -301,3 +302,10 @@ Short ADRs for design decisions not covered by `docs/SPEC.md`. Format: context, 
 - **Decision (owner, 2026-11-06):** the module is off by default, so a new install makes no external request and schedules nothing. Enabling it in WooCommerce → Settings → Costa Rica is the opt-in; its description states what it connects to, how often, and that no customer data is sent. The first request runs right after enabling.
 - **Consequence:** stores that sell in colones do not need the module. Stores that sell in dollars must enable it to offer SINPE Móvil; until then the method is not offered and the SINPE Móvil settings explain why. A store that wants only a manual rate still has to enable the module, which keeps the background requests running.
 - **Related (guideline 11):** the outdated rate warning no longer appears across the whole admin, only on WooCommerce screens (on the plugin's settings section in colón stores).
+
+## ADR-0054: WP-CLI memory limit in wp-env
+
+- **Context:** after the bump to WordPress 7.2 and WooCommerce 11.4.1 (2026-12-23), `wp-env start` failed on PHP 8.3 with `Allowed memory size of 134217728 bytes exhausted` in `class-wp-rest-controller.php`. The wp-env CLI container runs PHP with 128 MB. Measured with a 1 GB limit, a plain `wp eval` peaks at 125 MB with only WooCommerce active (most of it WooCommerce building its CLI commands from its REST schemas) and at 131 MB with this plugin too. Each `wp` command fails once the plugins are active, including the setup commands wp-env runs on every start.
+- **Decision:** a development-only must-use plugin, `tests/e2e/mu-plugins/crkit-dev-cli-memory.php`, calls `wp_raise_memory_limit()` under WP-CLI only. That raises the limit to `WP_MAX_MEMORY_LIMIT` (256 MB by default), which is also the WordPress memory limit WooCommerce's server requirements ask hosts for. Web requests keep the PHP default.
+- **Alternatives:** `WP_MEMORY_LIMIT` in `.wp-env.json` (rejected: wp-env writes the constants after `wp rewrite structure`, which already loads the active plugins, so a restart still fails). An `.htaccess` mapping, the only PHP setting wp-env documents (rejected: Apache only, the CLI container ignores it).
+- **Related:** wp-env does not upgrade the database after a core version change, and wp-admin stops on "Database update required". `bin/seed.sh` now runs `wp core update-db` and `wp wc update`.
