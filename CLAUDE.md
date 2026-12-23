@@ -57,7 +57,7 @@ Before delivering a phase report, leave wp-env ready for Ariel to review:
 costa-rica-checkout-for-woocommerce.php  header, constants, bootstrap only
 uninstall.php · readme.txt · CHANGELOG.md (Keep a Changelog)
 composer.json · package.json · phpcs.xml.dist · phpstan.neon.dist · phpunit*.xml.dist
-.wp-env.json (WP 7.1 + WooCommerce + Plugin Check) · .wp-env.min.json (minimum versions) · .distignore
+.wp-env.json (WP 7.2 + WooCommerce + Plugin Check) · .wp-env.min.json (minimum versions) · .distignore
 docs/ SPEC.md DECISIONS.md TESTING.md
 src/ Plugin.php · Admin/SettingsPage.php · Modules/ModuleInterface.php
      Modules/{SinpeMovil,ExchangeRate,Locations,Identification}/ · Support/
@@ -69,7 +69,7 @@ bin/ build-zip.sh · seed.sh (dev data) · docs/screenshots/fase-N/
 ```
 
 ## Tooling and commands
-- Node from `.nvmrc` (`nvm use`). wp-env (Docker) runs WP 7.1 + latest stable WooCommerce + Plugin Check.
+- Node from `.nvmrc` (`nvm use`). wp-env (Docker) runs WP 7.2 + latest stable WooCommerce + Plugin Check.
 - npm scripts: `env:start`, `env:stop`, `test:php`, `lint:php`, `lint:js`, `build`, `plugin-check`, `zip`.
 - Composer scripts: `composer lint`, `composer analyze`, `composer test`.
 - Plugin Check: `npm run plugin-check` (runs `wp plugin check` on the built package inside wp-env).
@@ -80,12 +80,12 @@ bin/ build-zip.sh · seed.sh (dev data) · docs/screenshots/fase-N/
 ## Gotchas (see `docs/DECISIONS.md`)
 - wp-env mounts the plugin with a mapping (`wp-content/plugins/costa-rica-checkout-for-woocommerce` → `.`), so the folder name inside WordPress does not depend on the local checkout folder. Mapped plugins are not activated automatically: `npm run env:start` and `bin/seed.sh` activate it.
 - Integration tests use their own database (`crkit_tests`, `tests/Integration/wp-tests-config.php`). Never point them to `wordpress`: the test installer drops every table of its database.
-- WP/WC/Plugin Check versions are pinned in `.wp-env.json` (`woocommerce.zip` may serve a beta). Bump them together with `WC tested up to`.
+- WP/WC/Plugin Check versions are pinned in `.wp-env.json` (`woocommerce.zip` may serve a beta). Bump them together with `Tested up to` and `WC tested up to`. A new WordPress major makes Plugin Check fail (`outdated_tested_upto_header`) until `Tested up to` is bumped. After a bump, run `npm run seed`: it upgrades the database, which wp-env does not.
 - Plugin Check runs on the built package (`npm run plugin-check`), not on the dev checkout.
 - Do not move `src/functions.php` to Composer `autoload.files`: its `ABSPATH` guard would stop PHPStan.
 - `npx wp-env run cli bash -c "…"` from the host: `$var` and `$(…)` are expanded by the **host** shell. Put loops in a script under `bin/` and run that script inside the container.
 - The WooCommerce mailer is created in the integration bootstrap; a mailer created inside a test loses its hooks after that test (WP_UnitTestCase restores hooks).
-- `.wp-env.json` maps `tests/e2e/mu-plugins/` as the site's mu-plugins folder (a folder, not a single file: Docker loses single-file mounts when git replaces the file). It holds a dev-only mail catcher (`crkit-dev-mail.php`); emails land in `wp-content/uploads/crkit-dev-mail/`. It is disabled inside the integration suite.
+- `.wp-env.json` maps `tests/e2e/mu-plugins/` as the site's mu-plugins folder (a folder, not a single file: Docker loses single-file mounts when git replaces the file). It holds a dev-only mail catcher (`crkit-dev-mail.php`); emails land in `wp-content/uploads/crkit-dev-mail/`. It is disabled inside the integration suite. `crkit-dev-cli-memory.php` raises WP-CLI to 256 MB (ADR-0054): without it, wp-env fails to start on PHP 8.3+ with WordPress 7.2 + WooCommerce 11.4.
 - After a phase: `npm run seed` (USD, es_CR) leaves the review store ready; `npm run seed -- crc` switches to colones; a second argument sets the site language (`es_CR`, `es_ES`, `en_US`). `SITE_LOCALE=es_ES bin/e2e-matrix.sh` runs the matrix in another language.
 - Locations: the Store API validates addresses against the country locale, so classic-only fields must never be required there (`WC()->is_store_api_request()`). WooCommerce inserts block fields into admin address fields with `array_splice()` (numeric keys): filter them by `id`, not by key.
 - Plugin Check's WPCS does not treat `wc_clean()` as a sanitizer on superglobals; use `sanitize_text_field( wp_unslash( … ) )` there.
