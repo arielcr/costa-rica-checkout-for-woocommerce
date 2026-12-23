@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Tested up to WordPress 7.2 and WooCommerce 11.4.
+
 ## [1.0.0] - 2026-11-03
 
 First public release on WordPress.org. Includes everything in 0.1.0 (internal development version) plus the changes below.
