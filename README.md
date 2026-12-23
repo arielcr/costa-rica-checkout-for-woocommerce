@@ -83,20 +83,20 @@ This plugin brings those together, as modules you turn on or off in **WooCommerc
 
 <table>
   <tr>
-    <td width="50%"><img src=".wordpress-org/screenshot-1.png" alt="Module toggles"><br><sub>Enable only the modules your store needs.</sub></td>
-    <td width="50%"><img src=".wordpress-org/screenshot-2.png" alt="Block checkout with SINPE Móvil"><br><sub>Block checkout with SINPE Móvil, the amount in colones and the district.</sub></td>
+    <td width="50%" valign="top"><img src=".wordpress-org/screenshot-1.png" alt="Module toggles"><br><sub>Enable only the modules your store needs.</sub></td>
+    <td width="50%" valign="top"><img src=".wordpress-org/screenshot-2.png" alt="Block checkout with SINPE Móvil"><br><sub>Block checkout with SINPE Móvil, the amount in colones and the district.</sub></td>
   </tr>
   <tr>
-    <td><img src=".wordpress-org/screenshot-3.png" alt="Order received page"><br><sub>Payment steps, the exact amount and the receipt upload.</sub></td>
-    <td><img src=".wordpress-org/screenshot-4.png" alt="SINPE Móvil box in the order screen"><br><sub>The receipt and the confirm and reject buttons in the order.</sub></td>
+    <td valign="top"><img src=".wordpress-org/screenshot-3.png" alt="Order received page"><br><sub>Payment steps, the exact amount and the receipt upload.</sub></td>
+    <td valign="top"><img src=".wordpress-org/screenshot-4.png" alt="SINPE Móvil box in the order screen"><br><sub>The receipt and the confirm and reject buttons in the order.</sub></td>
   </tr>
   <tr>
-    <td><img src=".wordpress-org/screenshot-5.png" alt="Exchange rate settings"><br><sub>Exchange rate settings with the current rate and "Update now".</sub></td>
-    <td><img src=".wordpress-org/screenshot-6.png" alt="ID number in the block checkout"><br><sub>ID type and number, with the electronic invoice checkbox.</sub></td>
+    <td valign="top"><img src=".wordpress-org/screenshot-5.png" alt="Exchange rate settings"><br><sub>Exchange rate settings with the current rate and "Update now".</sub></td>
+    <td valign="top"><img src=".wordpress-org/screenshot-6.png" alt="ID number in the block checkout"><br><sub>ID type and number, with the electronic invoice checkbox.</sub></td>
   </tr>
   <tr>
-    <td><img src=".wordpress-org/screenshot-7.png" alt="Classic checkout selects"><br><sub>Dependent province, canton and district selects.</sub></td>
-    <td><img src=".wordpress-org/screenshot-8.png" alt="Exchange rate on a page"><br><sub>The exchange rate shortcode and block on a page.</sub></td>
+    <td valign="top"><img src=".wordpress-org/screenshot-7.png" alt="Classic checkout selects"><br><sub>Dependent province, canton and district selects.</sub></td>
+    <td valign="top"><img src=".wordpress-org/screenshot-8.png" alt="Exchange rate on a page"><br><sub>The exchange rate shortcode and block on a page.</sub></td>
   </tr>
 </table>
 
@@ -124,7 +124,7 @@ Read the customer's ID from your e-invoicing plugin:
 $identification = crkit_get_order_identification( $order ); // WC_Order or order ID.
 
 if ( $identification && $identification['electronic_invoice'] ) {
-	$type   = $identification['type'];   // Hacienda code: 01 física, 02 jurídica, 03 DIMEX, 04 NITE.
+	$type   = $identification['type'];   // 01 física, 02 jurídica, 03 DIMEX, 04 NITE.
 	$number = $identification['number']; // No hyphens or spaces.
 }
 ```
