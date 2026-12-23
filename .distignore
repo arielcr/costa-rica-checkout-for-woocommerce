@@ -9,6 +9,8 @@
 /.gitignore
 /.gitattributes
 /.distignore
+/README.md
+/LICENSE
 
 # Agent / editor / environment
 /.claude
